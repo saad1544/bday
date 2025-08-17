@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle, #82e08d, #215f33);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+      height: 100vh;
+    }
+    h2 {
+      margin-top: 50px;
+      font-size: 2rem;
+      color: #f8f6f7;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #f8f7f8;
+      margin: 20px 0;
+    }
+    .cake {
+      width: 250px;
+      margin: 20px auto;
+      position: relative;
+    }
+    .cake img {
+      width: 100%;
+    }
+   .flame {
+  width: 10px;
+  height: 20px;
+  background: orange;
+  border-radius: 50%;
+  position: absolute;
+  top: 40px; /* Changed from 10px to -10px */
+  left: 50%;
+  transform: translateX(-50%);
+  animation: flicker 0.2s infinite;
+}
+
+    @keyframes flicker {
+      0% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.6; transform: scaleY(1.3); }
+      100% { opacity: 1; transform: scaleY(1); }
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #1d5121;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+      position: relative;
+      z-index: 10;
+    }
+    .firework, .burst-firework {
+      position: fixed;
+      border-radius: 50%;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 100;
+    }
+    .firework {
+      width: 10px;
+      height: 10px;
+      animation: explode 1s ease-out forwards;
+    }
+    @keyframes explode {
+      to {
+        transform: scale(5);
+        opacity: 0;
+      }
+    }
+    .burst-firework {
+      width: 15px;
+      height: 15px;
+      animation: burst 1.2s ease-out forwards;
+    }
+    @keyframes burst {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(3); opacity: 1; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+   .poem {
+  display: none;
+  margin-top: 40px;
+  padding: 20px;
+  background: #072a07;
+  color:#1d5121;
+  border-radius: 20px;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  position: fixed; /* Change to fixed */
+  top: 20%; /* Position it mid-screen */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999; /* Ensure it's on top of everything */
+}.poem.h2{
+  color: #1d5121;
+}
+
+
+    /* Emoji petals */
+    .petal {
+      position: fixed;
+      top: -50px;
+      font-size: 25px;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Emoji balloons */
+    .balloon {
+      position: fixed;
+      bottom: -60px;
+      font-size: 40px;
+      animation-name: floatUp;
+      animation-timing-function: linear;
+      animation-iteration-count: 1;
+      pointer-events: auto;
+      user-select: none;
+      cursor: pointer;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+    @keyframes pop {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.7; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+    
+img {
+  background: #82e08d; /* Match the inner gradient */
+  border-radius: 10px; /* Optional: Soften edges */
+  box-shadow: 0 0 10px rgba(33, 95, 51, 0.5); /* Optional: Blend with outer gradient */
+}
+  </style>
+</head>
+<body>
+
+<h2>Today is your birthday! 🎉</h2>
+<h1>Happy Birthday Aimal 🎂</h1>
+
+<div class="cake">
+  <img src="cake.png" alt="Cake" />
+  <div class="flame" id="flame">
+  </div>
+</div>
+
+
+<button id="blowButton">Click to Blow Candles</button>
+
+<audio id="song" src="happy-birthday-334876.mp3"></audio>
+
+<div class="poem" id="poem">
+  <h2 style="color: #fff;">Happy 14th Birthday🎈</h2>
+  <p style="color: #fff;">
+  Another year, another special day for you, my little sister. 🌸✨<br>
+  I pray Allah fills your heart with true happiness and surrounds you with His mercy always. 🤲💖<br>
+  May your path be bright with faith, peace, and countless smiles. 😊🌙<br><br>
+
+  I ask Allah to bless your life with halal Rizq, endless Barakah, and a heart that stays grateful. 🌱🕌<br>
+  May He protect you from every worry, grant you strength in every test, and ease in every step. 💪🌈<br>
+  And may He write for you the success, joy, and love your heart desires. ⭐🌟<br><br>
+
+  Happy Birthday, my dear sister. 🎂💖<br>
+  May this year bring you closer to Allah, and may your days be filled with health, Noor, and never-ending happiness. ✨🌹
+</p>
+
+</div>
+
+<script>
+  const song = document.getElementById("song");
+  const flame = document.getElementById("flame");
+  const poem = document.getElementById("poem");
+  const button = document.getElementById("blowButton");
+
+  function createPetal() {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = "⚪";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = 4 + Math.random() * 4 + "s";
+    petal.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 10000);
+  }
+
+  function createBalloon() {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.textContent = "🟢";
+    balloon.style.left = Math.random() * 90 + "vw";
+    balloon.style.animationDuration = 8 + Math.random() * 4 + "s";
+    document.body.appendChild(balloon);
+
+    balloon.style.animationName = "floatUp";
+
+    balloon.addEventListener("animationend", () => popBalloon(balloon));
+    balloon.addEventListener("click", () => popBalloon(balloon));
+  }
+
+  function popBalloon(balloon) {
+    balloon.style.animationName = "pop";
+    balloon.style.animationDuration = "0.5s";
+    setTimeout(() => balloon.remove(), 500);
+  }
+
+  setInterval(createPetal, 400);
+  setInterval(createBalloon, 1000);
+
+  function blowCandles() {
+    flame.style.display = "none";
+    song.currentTime = 0;
+    song.play();
+    launchFireworks();
+    setTimeout(() => {
+      poem.style.display = "block";
+    }, 6000);
+    button.disabled = true;
+    button.style.opacity = 0.6;
+    button.style.cursor = "default";
+  }
+
+  button.addEventListener("click", blowCandles);
+
+  function launchFireworks() {
+    for (let i = 0; i < 60; i++) {
+      const type = Math.random() > 0.5 ? "firework" : "burst-firework";
+
+      const fw = document.createElement("div");
+      fw.className = type;
+      fw.style.left = Math.random() * 100 + "vw";
+      fw.style.top = Math.random() * 100 + "vh";
+      fw.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 60%)`;
+      document.body.appendChild(fw);
+      setTimeout(() => fw.remove(), 1500);
+    }
+  }
+</script>
+
+</body>
+</html>

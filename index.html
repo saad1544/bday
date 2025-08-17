@@ -1,0 +1,185 @@
+<!------index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What's Today?</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to right, #ffe6f0, #ffe0e6);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      margin-top: 20vh;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff4081;
+    }
+
+    button {
+      font-size: 1.5rem;
+      padding: 15px 30px;
+      background-color: #ff4081;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .decor {
+      font-size: 2rem;
+      position: fixed;
+      top: 10%;
+    }
+
+    .left-decor {
+      left: 10px;
+    }
+
+    .right-decor {
+      right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="decor left-decor">🎈🎈🎈</div>
+  <div class="decor right-decor">🎈🎈🎈</div>
+  <div class="container">
+    <h1>Click to find what is today! 🎁</h1>
+    <button id="magicButton">Click Me</button>
+  </div>
+  <script>
+    let clicks = 0;
+    const button = document.getElementById("magicButton");
+
+    button.addEventListener("click", () => {
+      clicks++;
+      if (clicks < 3) {
+        const x = Math.random() * (window.innerWidth - 200);
+        const y = Math.random() * (window.innerHeight - 100);
+        button.style.position = "absolute";
+        button.style.left = `${x}px`;
+        button.style.top = `${y}px`;
+      } else {
+        window.location.href = "birthday.html";
+      }
+    });
+  </script>
+</body>
+</html>--->
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What's Today?</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to right, #b0f09b, #51783f);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      margin-top: 20vh;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #d2cecf;
+    }
+
+    button {
+      font-size: 1.5rem;
+      padding: 15px 30px;
+      background-color: #104e10;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .balloon {
+      position: absolute;
+      width: 30px;
+      height: 50px;
+      background-color: #ff4081;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: float 6s infinite ease-in-out;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Click to find what is today! 🎁</h1>
+    <button id="magicButton">Click Me(x3)</button>
+  </div>
+  <script>
+    // Balloon generator
+    for (let i = 0; i < 30; i++) {
+      const balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 70%)`;
+      balloon.style.animationDuration = 4 + Math.random() * 6 + "s";
+      document.body.appendChild(balloon);
+    }
+
+    let clicks = 0;
+    const button = document.getElementById("magicButton");
+    const totalClicksNeeded = 3;
+
+    button.addEventListener("click", () => {
+      clicks++;
+      const clicksLeft = totalClicksNeeded - clicks;
+      button.textContent = `Click Me (${clicksLeft} left)`;
+      
+      if (clicks < totalClicksNeeded) {
+        const x = Math.random() * (window.innerWidth - 200);
+        const y = Math.random() * (window.innerHeight - 100);
+        button.style.position = "absolute";
+        button.style.left = `${x}px`;
+        button.style.top = `${y}px`;
+      } else {
+        window.location.href = "birthday.html";
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
